@@ -1,0 +1,17 @@
+/* 포털 공통: 상단 메뉴와 바닥글 */
+.topnav{position:sticky;top:0;z-index:50;background:#0f2a3d;color:#fff}
+.topnav .in{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:20px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:24px "Do Hyeon",sans-serif;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;color:#cfe3f2;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.menu a[aria-current]{color:#fff;box-shadow:inset 0 -3px 0 #ff5a1f}
+.menu a.go{background:#ff5a1f;color:#fff;font-weight:600;margin-left:6px}
+.menu a:focus-visible,.logo:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
+@media(max-width:700px){.topnav .in{flex-wrap:wrap;gap:0;padding-top:6px}.menu{margin-left:-8px;width:calc(100% + 8px)}.menu a{padding:10px 8px;font-size:14px}}
+.foot{background:#0f2a3d;color:#9fb8ca;font-size:14px;margin-top:48px}
+.foot .in{max-width:1240px;margin:0 auto;padding:28px 16px 36px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.foot a{color:#fff}
+.foot b{color:#fff;font:22px "Do Hyeon",sans-serif;font-weight:400}

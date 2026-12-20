@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>드론 하늘길</title>
+<meta name="claude:search" content="드론을 처음 배우는 사람을 위한 포털 사이트. 상단 메뉴에서 3D 비행 시뮬레이터, 드론이 나는 원리, 드론 종류, 안전 비행 수칙, 내 비행 기록으로 이동합니다. 도시 위 하늘을 나는 쿼드콥터 일러스트가 대문을 장식합니다. Drone learning portal, homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#0f1f2c,#e4eef6);--soft:light-dark(#4b6070,#9fb3c2);--tint:light-dark(#e7f3fc,#102231);--line:light-dark(#d4e3ee,#22384a);--acc:#ff5a1f;--sky:light-dark(#2f86c9,#5fb0ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero svg *{animation:none!important}}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:10px}
+h3{font-size:23px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.lead{color:var(--soft);max-width:66ch;margin:0 0 24px}
+
+/* 대문 */
+.hero{position:relative;background:linear-gradient(#7cc4f2,#bfe4fb 55%,#ffe2c4);color:#0f2a3d;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,9vw,110px) 16px clamp(150px,22vw,250px);}
+.hero h1{font-size:clamp(44px,7vw,76px);max-width:11ch}
+.hero p{font-size:18px;max-width:34ch;margin:14px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;text-decoration:none;background:#fff;color:#0f2a3d}
+.btn.pri{background:var(--acc);color:#fff}
+.btn:focus-visible{outline:3px solid #0f2a3d;outline-offset:2px}
+@keyframes hover{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translateX(-120px)}}
+.dr{transform:translate(800px,330px)}
+@media(max-width:700px){.dr{transform:translate(760px,470px) scale(.8)}.route{display:none}.hero .in{padding-bottom:230px}.quick a:last-child{grid-column:1/-1}}
+.hov{animation:hover 3.2s ease-in-out infinite}
+.cl{animation:drift 40s linear infinite alternate}
+
+/* 메뉴 바로가기 */
+.quick{background:#0f2a3d;color:#fff}
+.quick .in{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.quick a{color:#fff;text-decoration:none;padding:20px 14px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:4px}
+.quick a:last-child{border-right:1px solid rgba(255,255,255,.12)}
+.quick a:hover{background:rgba(255,255,255,.06)}
+.quick a b{font:22px "Do Hyeon",sans-serif;font-weight:400}
+.quick a span{color:#9fb8ca;font-size:14px}
+.quick svg{width:30px;height:30px;color:var(--acc)}
+@media(max-width:860px){.quick .in{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a{border:0;border-bottom:1px solid rgba(255,255,255,.12)}}
+
+section{padding:64px 0 8px}
+section.band{background:var(--tint);padding-bottom:56px;margin-top:56px}
+
+/* 시뮬레이터 소개 */
+.simintro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.simintro{grid-template-columns:minmax(0,1fr)}}
+.shot{display:block;border-radius:16px;overflow:hidden;background:#a9d8f5;aspect-ratio:16/10}
+.shot svg{width:100%;height:100%;display:block}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.feat li{padding-left:22px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+
+/* 원리 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:4px solid var(--c);padding-top:12px}
+.steps p{margin:0;color:var(--soft)}
+
+/* 종류 */
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.types{grid-template-columns:minmax(0,1fr)}}
+.types article{background:var(--bg);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.types svg{width:100%;height:90px;display:block;margin-bottom:10px;color:var(--ink)}
+.types p{margin:0;color:var(--soft);font-size:15px}
+.types dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin:12px 0 0}
+.types dt{color:var(--soft)}.types dd{margin:0;font-weight:600}
+
+/* 안전 */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:r}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{border-bottom:1px solid var(--line);padding:16px 0 16px 52px;position:relative}
+.rules div::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:20px "Do Hyeon",sans-serif}
+.rules p{margin:0;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* 기록 */
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.rec{grid-template-columns:minmax(0,1fr)}}
+.rec div{background:var(--bg);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.rec span{color:var(--soft);font-size:15px}
+.rec b{display:block;font:44px "Do Hyeon",sans-serif;font-weight:400;color:var(--acc);margin-top:4px}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="주 메뉴"><div class="in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#ff5a1f" stroke-width="2.4"><circle cx="7" cy="7" r="4.5"/><circle cx="25" cy="7" r="4.5"/><circle cx="7" cy="25" r="4.5"/><circle cx="25" cy="25" r="4.5"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff"/></g><rect x="12" y="12" width="8" height="8" rx="2" fill="#fff"/></svg>드론 하늘길</a>
+  <div class="menu">
+    <a href="index.html" aria-current="page">홈</a>
+    <a href="#how">비행 원리</a>
+    <a href="#types">드론 종류</a>
+    <a href="#safety">안전 수칙</a>
+    <a href="#records">내 기록</a>
+    <a class="go" href="sim.html">시뮬레이터</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1180" cy="430" r="90" fill="#ffd39b" opacity=".75"/>
+    <g class="cl" fill="#fff" opacity=".85">
+      <ellipse cx="260" cy="120" rx="90" ry="22"/><ellipse cx="310" cy="105" rx="60" ry="24"/>
+      <ellipse cx="980" cy="170" rx="110" ry="24"/><ellipse cx="1040" cy="152" rx="66" ry="26"/>
+      <ellipse cx="1340" cy="90" rx="70" ry="18"/>
+    </g>
+    <!-- 먼 도시 -->
+    <g fill="#9cc3dc">
+      <rect x="0" y="470" width="70" height="170"/><rect x="80" y="430" width="50" height="210"/><rect x="140" y="490" width="90" height="150"/><rect x="240" y="410" width="60" height="230"/><rect x="310" y="470" width="80" height="170"/><rect x="400" y="440" width="55" height="200"/><rect x="465" y="500" width="100" height="140"/><rect x="580" y="420" width="70" height="220"/><rect x="660" y="480" width="90" height="160"/><rect x="760" y="450" width="60" height="190"/><rect x="830" y="500" width="110" height="140"/><rect x="950" y="430" width="70" height="210"/><rect x="1030" y="470" width="80" height="170"/><rect x="1120" y="410" width="60" height="230"/><rect x="1190" y="480" width="100" height="160"/><rect x="1300" y="440" width="60" height="200"/><rect x="1370" y="490" width="70" height="150"/>
+    </g>
+    <!-- 가까운 도시 -->
+    <g fill="#3f6b8a">
+      <rect x="-10" y="540" width="120" height="100"/><rect x="120" y="510" width="70" height="130"/><rect x="200" y="560" width="140" height="80"/><rect x="350" y="520" width="80" height="120"/><rect x="440" y="570" width="160" height="70"/><rect x="610" y="530" width="70" height="110"/><rect x="690" y="560" width="120" height="80"/><rect x="820" y="520" width="90" height="120"/><rect x="920" y="550" width="140" height="90"/><rect x="1070" y="510" width="80" height="130"/><rect x="1160" y="560" width="120" height="80"/><rect x="1290" y="530" width="90" height="110"/><rect x="1390" y="560" width="60" height="80"/>
+    </g>
+    <g fill="#ffe7a8" opacity=".9">
+      <rect x="132" y="525" width="10" height="12"/><rect x="160" y="525" width="10" height="12"/><rect x="132" y="550" width="10" height="12"/><rect x="365" y="535" width="10" height="12"/><rect x="395" y="560" width="10" height="12"/><rect x="835" y="535" width="10" height="12"/><rect x="865" y="560" width="10" height="12"/><rect x="1085" y="525" width="10" height="12"/><rect x="1115" y="550" width="10" height="12"/><rect x="1305" y="545" width="10" height="12"/>
+    </g>
+    <!-- 비행 경로와 링 -->
+    <path class="route" d="M520 470 C700 300 880 340 1000 250 S1250 180 1380 230" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="1000" cy="250" rx="16" ry="44" fill="none" stroke="#ff5a1f" stroke-width="9"/>
+    <ellipse cx="1290" cy="200" rx="12" ry="34" fill="none" stroke="#ff5a1f" stroke-width="7" opacity=".7"/>
+    <!-- 드론 -->
+    <g class="dr"><g class="hov">
+      <ellipse cx="0" cy="210" rx="70" ry="8" fill="#0f2a3d" opacity=".0"/>
+      <rect x="-150" y="-6" width="300" height="12" rx="6" fill="#26313b"/>
+      <rect x="-150" y="-6" width="80" height="12" rx="6" fill="#ff5a1f"/>
+      <rect x="-56" y="-26" width="112" height="44" rx="14" fill="#26313b"/>
+      <rect x="-40" y="-40" width="80" height="22" rx="10" fill="#ff5a1f"/>
+      <circle cx="0" cy="6" r="10" fill="#0b1015"/><circle cx="-3" cy="3" r="3" fill="#7cc4f2"/>
+      <rect x="-40" y="16" width="6" height="34" fill="#26313b"/><rect x="34" y="16" width="6" height="34" fill="#26313b"/>
+      <rect x="-60" y="48" width="44" height="6" rx="3" fill="#26313b"/><rect x="16" y="48" width="44" height="6" rx="3" fill="#26313b"/>
+      <rect x="-156" y="-22" width="20" height="18" rx="4" fill="#26313b"/><rect x="136" y="-22" width="20" height="18" rx="4" fill="#26313b"/>
+      <ellipse cx="-146" cy="-26" rx="78" ry="7" fill="#fff" opacity=".55"/><ellipse cx="146" cy="-26" rx="78" ry="7" fill="#fff" opacity=".55"/>
+      <circle cx="-146" cy="-26" r="5" fill="#26313b"/><circle cx="146" cy="-26" r="5" fill="#26313b"/>
+      <circle cx="56" cy="-4" r="4" fill="#33ff66"/>
+    </g></g>
+  </svg>
+  <div class="in">
+    <h1>하늘을 나는 법, 화면에서 먼저 배워요</h1>
+    <p>드론이 왜 뜨고 어떻게 움직이는지 이해하고, 3D 시뮬레이터에서 마음껏 연습하세요.</p>
+    <div class="btns"><a class="btn pri" href="sim.html">시뮬레이터 시작</a><a class="btn" href="#how">비행 원리 보기</a></div>
+  </div>
+</header>
+
+<nav class="quick" aria-label="바로가기"><div class="in">
+  <a href="sim.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l6-6 4 4 6-8"/><circle cx="20" cy="8" r="2"/></svg><b>시뮬레이터</b><span>링 8개 통과 미션</span></a>
+  <a href="#how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4M6 10l6-6 6 6"/></svg><b>비행 원리</b><span>추력 · 중력 · 항력</span></a>
+  <a href="#types"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 8l8 8M16 8l-8 8"/></svg><b>드론 종류</b><span>쿼드부터 고정익까지</span></a>
+  <a href="#safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>안전 수칙</b><span>날리기 전에 확인</span></a>
+  <a href="#records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b>내 기록</b><span>최고 기록 확인</span></a>
+</div></nav>
+
+<section class="wrap" id="sim">
+  <div class="simintro">
+    <a class="shot" href="sim.html" aria-label="시뮬레이터 열기">
+      <svg viewBox="0 0 640 400" aria-hidden="true">
+        <rect width="640" height="230" fill="#a9d8f5"/><rect y="230" width="640" height="170" fill="#6aa84f"/>
+        <rect x="20" y="120" width="120" height="140" fill="#d9dde2"/><rect x="20" y="114" width="120" height="8" fill="#5d6670"/>
+        <rect x="500" y="80" width="110" height="190" fill="#c9b8a6"/><rect x="500" y="74" width="110" height="8" fill="#5d6670"/>
+        <polygon points="200,240 222,180 244,240" fill="#2f7d3a"/><polygon points="430,250 452,190 474,250" fill="#2f7d3a"/>
+        <ellipse cx="330" cy="160" rx="54" ry="54" fill="none" stroke="#ff5a1f" stroke-width="10"/>
+        <g transform="translate(320 300)"><rect x="-60" y="-4" width="120" height="8" rx="4" fill="#23282f"/><rect x="-26" y="-14" width="52" height="22" rx="6" fill="#23282f"/><rect x="-18" y="-22" width="36" height="10" rx="4" fill="#ff5a1f"/><ellipse cx="-56" cy="-10" rx="30" ry="3" fill="#fff" opacity=".7"/><ellipse cx="56" cy="-10" rx="30" ry="3" fill="#fff" opacity=".7"/></g>
+        <rect x="14" y="14" width="120" height="78" rx="8" fill="rgba(10,22,32,.62)"/>
+        <g fill="#fff" font-size="13" font-family="sans-serif"><text x="26" y="38">고도  5.4 m</text><text x="26" y="58">속도  18 km/h</text><text x="26" y="78">배터리  99%</text></g>
+        <rect x="270" y="14" width="100" height="28" rx="8" fill="rgba(10,22,32,.62)"/><text x="320" y="33" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif">링 3 / 8</text>
+        <rect x="530" y="300" width="96" height="86" rx="8" fill="rgba(10,22,32,.62)"/><circle cx="578" cy="343" r="4" fill="#ff5a1f"/><path d="M578 330l6 14-6-4-6 4z" fill="#ffd400"/>
+      </svg>
+    </a>
+    <div>
+      <h2>3D 드론 시뮬레이터</h2>
+      <p class="lead">설치 없이 브라우저에서 바로 실행됩니다. 주황색 링 8개를 순서대로 통과하고 헬리패드에 내려앉으면 미션 완료.</p>
+      <ul class="feat">
+        <li>바람 세기·방향, 기체 무게, 최대 기울기를 바꿔 비행 특성 비교</li>
+        <li>고도 유지 모드와 수동 스로틀 모드</li>
+        <li>계기판, 자세계, 미니맵, 네 모터의 실시간 출력</li>
+        <li>키보드 · 터치 스틱 · 게임패드 지원</li>
+      </ul>
+      <a class="btn pri" href="sim.html">지금 비행하기</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>드론은 네 가지 힘으로 난다</h2>
+  <p class="lead">쿼드콥터에는 날개도 방향타도 없습니다. 네 모터의 회전수만 바꿔서 뜨고, 기울고, 돌아섭니다.</p>
+  <div class="steps">
+    <div style="--c:var(--acc)"><h3>추력</h3><p>프로펠러가 공기를 아래로 밀어내면 그 반작용으로 기체가 위로 떠오릅니다.</p></div>
+    <div style="--c:#6b7a88"><h3>중력</h3><p>무게 × 9.81 m/s². 추력이 이 값보다 커야 이륙하고, 같으면 제자리 비행(호버링)을 합니다.</p></div>
+    <div style="--c:var(--sky)"><h3>항력과 바람</h3><p>공기 저항은 속도가 빠를수록 급격히 커져 최고 속도를 정하고, 바람은 기체를 계속 밀어냅니다.</p></div>
+    <div style="--c:#53b36b"><h3>자세 제어</h3><p>뒤쪽 모터를 세게 돌리면 앞으로 기울어 전진합니다. 대각선 모터 쌍의 차이로 방향을 바꿉니다.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap" id="types">
+  <h2>드론의 종류</h2>
+  <p class="lead">생김새에 따라 잘하는 일이 다릅니다. 시뮬레이터의 기체는 가장 흔한 쿼드콥터입니다.</p>
+  <div class="types">
+    <article>
+      <svg viewBox="0 0 160 90"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M40 25l80 40M120 25l-80 40"/><ellipse cx="40" cy="25" rx="24" ry="5"/><ellipse cx="120" cy="25" rx="24" ry="5"/><ellipse cx="40" cy="65" rx="24" ry="5"/><ellipse cx="120" cy="65" rx="24" ry="5"/></g><rect x="66" y="36" width="28" height="18" rx="5" fill="#ff5a1f"/></svg>
+      <h3>쿼드콥터</h3><p>로터 4개. 구조가 단순하고 제자리 비행이 안정적이라 촬영·취미용으로 가장 많이 씁니다.</p>
+      <dl><dt>장점</dt><dd>조종 쉬움</dd><dt>단점</dt><dd>비행 시간 짧음</dd></dl>
+    </article>
+    <article>
+      <svg viewBox="0 0 160 90"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M80 45L80 10M80 45L80 80M80 45L38 25M80 45L122 25M80 45L38 65M80 45L122 65"/><ellipse cx="80" cy="10" rx="18" ry="4"/><ellipse cx="80" cy="80" rx="18" ry="4"/><ellipse cx="38" cy="25" rx="18" ry="4"/><ellipse cx="122" cy="25" rx="18" ry="4"/><ellipse cx="38" cy="65" rx="18" ry="4"/><ellipse cx="122" cy="65" rx="18" ry="4"/></g><circle cx="80" cy="45" r="11" fill="#ff5a1f"/></svg>
+      <h3>헥사 · 옥토콥터</h3><p>로터 6~8개. 무거운 카메라나 장비를 싣고, 모터 하나가 멈춰도 버틸 여유가 있습니다.</p>
+      <dl><dt>장점</dt><dd>적재량 · 안정성</dd><dt>단점</dt><dd>크고 비쌈</dd></dl>
+    </article>
+    <article>
+      <svg viewBox="0 0 160 90"><path d="M20 48h120l-12-6H32z" fill="currentColor"/><path d="M70 45L58 12h14l22 33zM70 50L58 80h14l22-30z" fill="currentColor" opacity=".7"/><path d="M128 44l10-18h6l-4 18z" fill="#ff5a1f"/><circle cx="16" cy="46" r="4" fill="#ff5a1f"/></svg>
+      <h3>고정익</h3><p>비행기처럼 날개로 양력을 얻습니다. 넓은 지역 측량·감시에 쓰이며 오래 납니다.</p>
+      <dl><dt>장점</dt><dd>긴 비행 시간</dd><dt>단점</dt><dd>활주·제자리 비행 불가</dd></dl>
+    </article>
+    <article>
+      <svg viewBox="0 0 160 90"><path d="M20 50h120l-10-6H30z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="3"><path d="M50 44V28M110 44V28"/><ellipse cx="50" cy="26" rx="18" ry="4"/><ellipse cx="110" cy="26" rx="18" ry="4"/></g><path d="M140 48l10-16h5l-4 16z" fill="#ff5a1f"/></svg>
+      <h3>수직이착륙(VTOL)</h3><p>로터로 수직 이륙한 뒤 날개로 순항합니다. 배송·물류 실험에 많이 쓰입니다.</p>
+      <dl><dt>장점</dt><dd>둘의 장점을 겸함</dd><dt>단점</dt><dd>구조가 복잡함</dd></dl>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="safety"><div class="wrap">
+  <h2>날리기 전에 꼭 지킬 것</h2>
+  <p class="lead">실제 드론은 장난감이 아니라 항공기입니다. 아래는 많은 나라에서 공통으로 쓰는 기본 원칙입니다.</p>
+  <div class="rules">
+    <div><h3>비행 금지·제한 구역 확인</h3><p>공항 주변, 군사시설, 주요 국가시설 근처는 허가 없이 날릴 수 없습니다. 비행 전 지도 앱으로 확인하세요.</p></div>
+    <div><h3>정해진 고도 이하로</h3><p>유인 항공기와 겹치지 않도록 법정 최고 고도(국내는 지면 기준 150 m) 아래에서만 비행합니다.</p></div>
+    <div><h3>눈에 보이는 거리에서</h3><p>기체가 맨눈으로 보이는 범위 안에서만 조종합니다. 화면만 보고 멀리 보내지 마세요.</p></div>
+    <div><h3>사람 많은 곳 위는 피하기</h3><p>행사장, 경기장, 도심 인파 위에서는 비행하지 않습니다. 추락하면 큰 사고로 이어집니다.</p></div>
+    <div><h3>밤과 나쁜 날씨는 쉬기</h3><p>야간 비행은 별도 승인이 필요할 수 있고, 강풍·비·안개는 기체를 쉽게 잃게 만듭니다.</p></div>
+    <div><h3>배터리와 프로펠러 점검</h3><p>배터리 잔량을 넉넉히 남기고 돌아오세요. 금 간 프로펠러는 반드시 교체합니다.</p></div>
+  </div>
+  <p class="note">기체 무게와 용도에 따라 신고, 보험, 조종 자격이 필요할 수 있습니다. 국내 비행 승인과 신고는 국토교통부 드론 원스톱 민원서비스에서 확인하세요.</p>
+</div></section>
+
+<section class="wrap" id="records">
+  <h2>내 비행 기록</h2>
+  <p class="lead">시뮬레이터 기록은 이 브라우저에만 저장됩니다.</p>
+  <div class="rec">
+    <div><span>최고 미션 기록</span><b id="rBest">아직 없음</b></div>
+    <div><span>시뮬레이터 설정 · 바람</span><b id="rWind">2 m/s</b></div>
+    <div><span>시뮬레이터 설정 · 기체 무게</span><b id="rMass">1.2 kg</b></div>
+  </div>
+  <p style="margin-top:20px"><a class="btn pri" href="sim.html">기록 갱신하러 가기</a></p>
+</section>
+
+<footer class="foot"><div class="in">
+  <div><b>드론 하늘길</b><br>드론 비행을 배우는 연습장</div>
+  <div>물리 모델은 학습용으로 단순화했습니다. 실제 비행 전에는 해당 국가의 항공 규정을 확인하세요.</div>
+</div></footer>
+
+<script>
+{
+  let best=null,s=null;
+  try{best=JSON.parse(localStorage.getItem('droneSim.best'));s=JSON.parse(localStorage.getItem('droneSim.settings'))}catch(e){}
+  if(typeof best==='number') document.getElementById('rBest').textContent=best.toFixed(1)+'초';
+  if(s){ if(typeof s.wind==='number')document.getElementById('rWind').textContent=s.wind+' m/s'; if(typeof s.mass==='number')document.getElementById('rMass').textContent=s.mass.toFixed(1)+' kg'; }
+  const links=[...document.querySelectorAll('.menu a[href^="#"]')];
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id));document.querySelector('.menu a[href="index.html"]').toggleAttribute('aria-current',false)}},{rootMargin:'-45% 0px -50% 0px'});
+  ['how','types','safety','records'].forEach(id=>io.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
