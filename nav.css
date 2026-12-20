@@ -15,3 +15,11 @@
 .foot .in{max-width:1240px;margin:0 auto;padding:28px 16px 36px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .foot a{color:#fff}
 .foot b{color:#fff;font:22px "Do Hyeon",sans-serif;font-weight:400}
+
+.sitebar{background:#09202f;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.sitebar .in{max-width:1240px;margin:0 auto;padding:5px 16px;display:flex;align-items:center;gap:10px;color:#9fb8ca}
+.seg{display:inline-flex;background:#1b3a50;border-radius:99px;padding:2px}
+.seg a{color:#fff;text-decoration:none;font-weight:600;padding:4px 14px;border-radius:99px;min-height:28px;display:flex;align-items:center}
+.seg a:hover{background:rgba(255,255,255,.1)}
+.seg a[aria-current]{background:#ff5a1f}
+.seg a:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
